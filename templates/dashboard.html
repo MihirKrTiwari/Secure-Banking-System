@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Account overview</span>
+  <h1>Welcome back, {{ current_user.full_name.split(' ')[0] }}</h1>
+  <p>Your balance, recent activity, and live security alerts in one page.</p>
+</div>
+
+<div class="grid-2">
+  <div>
+    <div class="balance-card">
+      <span class="balance-label">Available balance</span>
+      <div class="balance-amount">${{ "%.2f"|format(current_user.balance) }}</div>
+      <div class="account-number">Account {{ account_number }}</div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h2>Recent transactions</h2>
+      {% if recent_txns %}
+      <table class="ledger on-parchment">
+        <thead><tr><th>Date</th><th>Detail</th><th>Amount</th></tr></thead>
+        <tbody>
+        {% for t in recent_txns %}
+          <tr>
+            <td>{{ t.timestamp.strftime('%b %d, %H:%M') }}</td>
+            {% if t.sender_id == current_user.id %}
+              <td>To {{ t.receiver.full_name }}{% if t.description %} &mdash; {{ t.description }}{% endif %}</td>
+              <td class="amount-out">-${{ "%.2f"|format(t.amount) }}</td>
+            {% else %}
+              <td>From {{ t.sender.full_name }}{% if t.description %} &mdash; {{ t.description }}{% endif %}</td>
+              <td class="amount-in">+${{ "%.2f"|format(t.amount) }}</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty-state">No transactions yet — make your first transfer to get started.</p>
+      {% endif %}
+      <a href="{{ url_for('bank.history') }}" class="muted" style="font-size:13px;">View full history &rarr;</a>
+    </div>
+  </div>
+
+  <div>
+    <div class="card-dark">
+      <h2 style="font-family:var(--font-display);">Security alerts</h2>
+      {% if recent_alerts %}
+        {% for a in recent_alerts %}
+        <div class="alert-item">
+          <div>
+            <div class="alert-cat">{{ a.category.replace('_', ' ') }}</div>
+            <div class="alert-msg">{{ a.message }}</div>
+          </div>
+          <div class="alert-time">{{ a.created_at.strftime('%H:%M') }}</div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty-state">No alerts yet.</p>
+      {% endif %}
+      <a href="{{ url_for('bank.alerts') }}" class="muted" style="font-size:13px; display:block; margin-top:10px;">View all alerts &rarr;</a>
+    </div>
+
+    <div class="card-dark" style="margin-top:22px;">
+      <h2 style="font-family:var(--font-display);">Quick actions</h2>
+      <a href="{{ url_for('bank.transfer') }}" class="btn btn-block" style="margin-bottom:10px;">Send a transfer</a>
+      <a href="{{ url_for('bank.profile') }}" class="btn btn-ghost btn-block" style="color:var(--text-on-ink); border-color:var(--ink-line);">Change password</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

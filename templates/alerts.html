@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Alerts — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 9 — Real-Time Security Alerts</span>
+  <h1>Security alerts</h1>
+  <p>Generated automatically on sign-ins, password changes, and high-value transfers.</p>
+</div>
+
+<div class="card-dark">
+  {% if alerts %}
+    {% for a in alerts %}
+    <div class="alert-item">
+      <div>
+        <div class="alert-cat">{{ a.category.replace('_', ' ') }}</div>
+        <div class="alert-msg">{{ a.message }}</div>
+      </div>
+      <div class="alert-time">{{ a.created_at.strftime('%b %d, %H:%M') }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-state">No alerts yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

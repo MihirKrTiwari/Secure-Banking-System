@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Audit Log — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 8 — Tamper-Evident Audit Logging</span>
+  <h1>Audit log</h1>
+  <p>Each entry commits to a SHA-256 hash of the previous entry. Edit or delete any past row and the chain below will report exactly where it broke.</p>
+</div>
+
+{% if is_valid %}
+<div class="chain-status chain-valid">&#10003; Chain verified — all {{ entries|length }} recent entries are intact, none have been altered.</div>
+{% else %}
+<div class="chain-status chain-broken">&#9888; Chain broken at entry #{{ broken_at }} — this record (or one before it) was modified outside the application.</div>
+{% endif %}
+
+<div class="card">
+  <table class="ledger on-parchment">
+    <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Details</th><th>Hash</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.timestamp.strftime('%b %d %H:%M:%S') }}</td>
+        <td>{{ e.actor }}</td>
+        <td>{{ e.action }}</td>
+        <td>{{ e.details or '—' }}</td>
+        <td class="hash-cell">{{ e.hash[:12] }}&hellip;</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

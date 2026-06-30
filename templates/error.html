@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — Ledgerstone{% endblock %}
+{% block content %}
+<div class="card-dark" style="max-width:480px; margin:60px auto; text-align:center;">
+  <div class="balance-label">Error {{ code }}</div>
+  <p style="font-size:16px; margin-top:10px;">{{ message }}</p>
+  <a href="{{ url_for('auth.login') }}" class="btn" style="margin-top:18px; display:inline-block;">Back to sign in</a>
+</div>
+{% endblock %}

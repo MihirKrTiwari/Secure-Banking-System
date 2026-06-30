@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Verify Code — Ledgerstone{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="card-dark" style="text-align:center;">
+    <span class="eyebrow">Pillar 3 — Multi-Factor Authentication</span>
+    <h1 style="font-family:var(--font-display); font-size:24px; margin:0 0 6px;">Enter your one-time code</h1>
+    <p class="muted" style="font-size:13px; margin:0 0 22px;">A 6-digit code was generated for this sign-in attempt.</p>
+
+    <div class="demo-banner" style="text-align:left;">
+      DEMO MODE: real deployments deliver this code via SMS, email, or an authenticator
+      app rather than displaying it in the browser. Check the notice above this card for your code.
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.verify_otp') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <input class="otp-input" type="text" name="otp" maxlength="6" pattern="\d{6}" inputmode="numeric"
+               autocomplete="one-time-code" autofocus required>
+      </div>
+      <button class="btn btn-block" type="submit">Verify &amp; sign in</button>
+    </form>
+
+    <p class="muted" style="font-size:13px; margin-top:18px;">
+      Code wrong or expired? <a href="{{ url_for('auth.login') }}">Start over</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

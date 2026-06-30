@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}History — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Full record</span>
+  <h1>Transaction history</h1>
+  <p>Every transfer in or out of your account, newest first.</p>
+</div>
+
+<div class="card">
+  {% if txns %}
+  <table class="ledger on-parchment">
+    <thead><tr><th>Date</th><th>Direction</th><th>Counterparty</th><th>Memo</th><th>Amount</th></tr></thead>
+    <tbody>
+    {% for t in txns %}
+      <tr>
+        <td>{{ t.timestamp.strftime('%b %d, %Y %H:%M') }}</td>
+        {% if t.sender_id == current_user.id %}
+          <td>Sent</td>
+          <td>{{ t.receiver.full_name }}</td>
+          <td>{{ t.description or '—' }}{% if t.flagged_large %} <span class="pillar-tag">flagged</span>{% endif %}</td>
+          <td class="amount-out">-${{ "%.2f"|format(t.amount) }}</td>
+        {% else %}
+          <td>Received</td>
+          <td>{{ t.sender.full_name }}</td>
+          <td>{{ t.description or '—' }}</td>
+          <td class="amount-in">+${{ "%.2f"|format(t.amount) }}</td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-state">No transactions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

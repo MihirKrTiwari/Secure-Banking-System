@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 5 — Role-Based Access Control</span>
+  <h1>Admin panel</h1>
+  <p>Only accounts with the admin role can reach this page — enforced server-side, not just hidden in the UI.</p>
+</div>
+
+<div class="tag-row" style="margin-bottom:22px;">
+  <a href="{{ url_for('admin.audit_log') }}" class="pillar-tag">Tamper-evident audit log &rarr;</a>
+  <a href="{{ url_for('admin.backups') }}" class="pillar-tag">Backups &amp; recovery &rarr;</a>
+</div>
+
+<div class="card">
+  <h2>Users ({{ users|length }})</h2>
+  <table class="ledger on-parchment">
+    <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Balance</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.full_name }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ 'Active' if u.is_active_flag else 'Disabled' }}{% if u.is_locked %} / Locked{% endif %}</td>
+        <td>${{ "%.2f"|format(u.balance) }}</td>
+        <td>
+          {% if u.id != current_user.id %}
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.toggle_role', user_id=u.id) }}">
+            {{ 'Demote' if u.role == 'admin' else 'Promote' }}
+          </a>
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.toggle_active', user_id=u.id) }}">
+            {{ 'Disable' if u.is_active_flag else 'Enable' }}
+          </a>
+          {% else %}
+          <span class="muted" style="font-size:12px;">you</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

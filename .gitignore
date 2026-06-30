@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+instance/*.db
+instance/*.db.pre-restore
+instance/encryption.key
+backups/*.db
+.env
+.DS_Store

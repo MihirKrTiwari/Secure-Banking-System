@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Backups — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 10 — Automated Backup &amp; Recovery</span>
+  <h1>Backups</h1>
+  <p>The database snapshots itself automatically every {{ auto_minutes }} minutes. Admins can also trigger one manually or restore an earlier snapshot.</p>
+</div>
+
+<a href="{{ url_for('admin.trigger_backup') }}" class="btn" style="margin-bottom:22px; display:inline-block;">Run backup now</a>
+
+<div class="card">
+  <h2>Snapshots ({{ records|length }})</h2>
+  {% if records %}
+  <table class="ledger on-parchment">
+    <thead><tr><th>Filename</th><th>Trigger</th><th>Size</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r.filename }}</td>
+        <td>{{ r.triggered_by }}</td>
+        <td>{{ (r.size_bytes / 1024)|round(1) }} KB</td>
+        <td>{{ r.created_at.strftime('%b %d, %Y %H:%M:%S') }}</td>
+        <td>
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.download_backup', filename=r.filename) }}">Download</a>
+          <a class="btn btn-ghost btn-sm btn-danger" href="{{ url_for('admin.restore', filename=r.filename) }}"
+             onclick="return confirm('Restore the live database to this snapshot? Current data not in the snapshot will be lost.');">Restore</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-state">No backups yet — click "Run backup now" to create the first one.</p>
+  {% endif %}
+</div>
+{% endblock %}

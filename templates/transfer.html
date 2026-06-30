@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Transfer — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 6 + 9 in effect</span>
+  <h1>Send a transfer</h1>
+  <p>Parameterized lookups protect against SQL injection; transfers above ${{ "{:,}".format(50000) }} trigger an automatic security alert.</p>
+</div>
+
+<div class="card" style="max-width:480px;">
+  <form method="POST" action="{{ url_for('bank.transfer') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="recipient">Recipient username or email</label>
+      <input type="text" id="recipient" name="recipient" required>
+    </div>
+    <div class="field">
+      <label for="amount">Amount (USD)</label>
+      <input type="number" step="0.01" min="0.01" id="amount" name="amount" required>
+    </div>
+    <div class="field">
+      <label for="description">Memo (optional)</label>
+      <input type="text" id="description" name="description" maxlength="200">
+    </div>
+    <button class="btn btn-block" type="submit">Send transfer</button>
+  </form>
+</div>
+{% endblock %}

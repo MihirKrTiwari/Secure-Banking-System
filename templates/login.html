@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Ledgerstone{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="card-dark" style="text-align:center;">
+    <div class="brand-mark" style="margin:0 auto 14px;">§</div>
+    <span class="eyebrow">Pillar 2 + 3 + 4 in effect</span>
+    <h1 style="font-family:var(--font-display); font-size:24px; margin:0 0 6px;">Sign in to your account</h1>
+    <p class="muted" style="font-size:13px; margin:0 0 24px;">Bcrypt-verified password, then a one-time code.</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" style="text-align:left;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="username">Username or email</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-block" type="submit">Continue</button>
+    </form>
+
+    <p class="muted" style="font-size:13px; margin-top:18px;">
+      New here? <a href="{{ url_for('auth.register') }}">Open an account</a>
+    </p>
+    <p class="muted" style="font-size:11.5px; margin-top:10px; font-family: var(--font-mono);">
+      demo admin: admin / Admin#2026Secure
+    </p>
+  </div>
+</div>
+{% endblock %}

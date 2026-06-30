@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Profile — Ledgerstone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Pillar 1 + 2 + 7 in effect</span>
+  <h1>Profile &amp; security</h1>
+  <p>Your account details and password management.</p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Account details</h2>
+    <table class="ledger on-parchment">
+      <tbody>
+        <tr><td>Full name</td><td>{{ current_user.full_name }}</td></tr>
+        <tr><td>Username</td><td>{{ current_user.username }}</td></tr>
+        <tr><td>Email</td><td>{{ current_user.email }}</td></tr>
+        <tr><td>Account number</td><td>{{ account_number }}</td></tr>
+        <tr><td>Role</td><td>{{ current_user.role }}</td></tr>
+      </tbody>
+    </table>
+    <p class="field-hint" style="margin-top:14px;">
+      The account number above is decrypted only for this page. In the database
+      it's stored as Fernet ciphertext (AES-128 in CBC mode with HMAC authentication).
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Change password</h2>
+    <form method="POST" action="{{ url_for('bank.profile') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="current_password">Current password</label>
+        <input type="password" id="current_password" name="current_password" required>
+      </div>
+      <div class="field">
+        <label for="new_password">New password</label>
+        <input type="password" id="new_password" name="new_password" required>
+        <p class="field-hint">At least 10 characters, with uppercase, lowercase, a digit, and a special character.</p>
+      </div>
+      <div class="field">
+        <label for="confirm_password">Confirm new password</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+      </div>
+      <button class="btn btn-block" type="submit">Update password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
